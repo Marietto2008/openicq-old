@@ -1,6 +1,8 @@
-# Io Ti Vedo (open-itv), prova
+# Open-ITV, Io Ti Vedo
 
-Pagina di prova per messaggi cifrati fra telefoni, senza app e senza avvisi. Solo messaggi inventati: la cifratura e il motore Tor non hanno avuto una revisione esterna.
+Messaggi cifrati fra telefoni, dal browser e attraverso Tor.
+
+**Il codice necessita della revisione di un programmatore umano.**
 
 - Motore Tor: [webtor-rs](https://github.com/andrewtheguy/webtor-rs) 0.0.1-alpha.27, licenza MIT (`tor/LICENSE`)
 - Firme e cifratura: nostr-tools e @noble (NIP-44)
