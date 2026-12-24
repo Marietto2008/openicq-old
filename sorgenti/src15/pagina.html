@@ -1,0 +1,24 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>OpenICQ</title>
+<style>
+:root{--f:#f4f6f1;--t:#18201a;--l:#d3dacd;--v:#1f6b3a;--c:#fff;--s:#56615a;--r:#a3281f}
+@media(prefers-color-scheme:dark){:root{--f:#121613;--t:#e6ebe4;--l:#313a33;--v:#7fce98;--c:#1a201c;--s:#a2ada5;--r:#ff9d92}}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:17px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 60px}h1{font-size:25px;margin:0 0 4px}h2{font-size:20px;margin:0 0 6px}p{margin:0 0 12px}
+section{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:16px;margin:16px 0}
+button{font:inherit;font-weight:600;min-height:50px;width:100%;border-radius:10px;border:1px solid var(--v);background:var(--v);color:var(--f);margin:4px 0 8px;padding:8px 14px}button.b{background:none;color:var(--v)}button:disabled{opacity:.6}button:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--l);border-radius:8px;background:var(--f);color:var(--t);margin-bottom:8px}label{font-weight:600;display:block;margin-bottom:4px}#arrivati li b::before{content:none}input{font:14px monospace;width:100%;padding:10px;border:1px solid var(--l);border-radius:8px;background:var(--f);color:var(--t)}
+ol{list-style:none;margin:8px 0;padding:0}li{padding:9px 0;border-top:1px solid var(--l)}li b{display:block;font-weight:600}li span{color:var(--s);font-size:15px;overflow-wrap:anywhere}li b::before{content:'○ '}li[data-s=ok] b::before{content:'✓ '}li[data-s=ok] b{color:var(--v)}li[data-s=no] b::before{content:'✗ '}li[data-s=no] b{color:var(--r)}li[data-s=va] b::before{content:'… '}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;max-height:260px;overflow:auto;margin:0}.n{color:var(--s);font-size:15px}#ff{color:var(--r);font-weight:600}
+#stato{color:var(--s);font-size:15px;margin:0 0 12px}#stato[data-su="1"]{color:var(--v);font-weight:600}
+#gente button{text-align:left}#msg{max-height:50vh;overflow:auto;margin-bottom:12px}#msg div{padding:9px 12px;border:1px solid var(--l);border-radius:12px;margin:0 0 8px;max-width:88%}#msg p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}#msg small{color:var(--s);font-size:13.5px}#msg .mio{margin-left:auto;background:var(--f)}
+#indietro{width:auto;min-height:44px}#mioNome{font:inherit;margin-bottom:8px}#senza{color:var(--r)}summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:600}</style></head><body><main>
+<h1>OpenICQ</h1>
+<p id="ff" hidden>Questa pagina va aperta con Firefox. Copia l’indirizzo e aprilo lì.</p>
+<section id="noRete" hidden><h2>Manca la parola della rete</h2><p>Apri l’indirizzo completo, compresa la parte dopo «#rete=».</p></section>
+<section id="doppia" hidden><h2>OpenICQ è già aperto</h2><p>Usa l’altra scheda, oppure chiudila e ricarica questa.</p></section>
+<section id="ingresso"><h2>Entra nella rete</h2><form id="entra"><label for="mioNome">Il tuo nome</label><input id="mioNome" maxlength="30" required autocomplete="off"><button>Entra</button></form><p class="n">Firefox chiederà di poter inviare notifiche: servono per avvisarti quando la pagina è chiusa.</p></section>
+<div id="dentro" hidden><p id="stato" role="status"></p><p id="senza" hidden></p>
+<section id="lista"><h2>Contatti di <span id="nome"></span></h2><div id="gente"></div><p id="vuoto">Chi entra nella rete compare qui da solo.</p></section>
+<section id="chat" hidden><button id="indietro" class="b">Contatti</button><h2 id="conChi"></h2><div id="msg" aria-live="polite"></div><form id="modulo"><label for="testo">Messaggio</label><textarea id="testo" rows="2" maxlength="2000"></textarea><button>Invia</button></form></section></div>
+<details><summary>Risultati della prova</summary><button id="copia" class="b">Copia i risultati</button><pre id="registro"></pre></details>
+</main><script type="module">/*APP*/</script></body></html>
