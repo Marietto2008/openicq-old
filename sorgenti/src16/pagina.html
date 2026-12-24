@@ -1,4 +1,4 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#24483f"><title>OpenICQ</title>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#24483f"><title>OpenICQ</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone/192.png"><link rel="apple-touch-icon" href="icone/192.png">
 <style>
 :root{--g:#d3d1c7;--ch:#fbfaf4;--om:#8d8b80;--sc:#4b4a43;--t:#1c1c18;--b:#24483f;--b2:#3f7a68;--amb:#e8a51c;--n:#5e5c53;--sel:#dfe9df;color-scheme:light}
 [hidden]{display:none!important}*{box-sizing:border-box;min-width:0}
@@ -28,7 +28,7 @@ svg{flex:none;display:block}.busta{animation:l 1s steps(2) infinite}@keyframes l
 @media(max-width:719px){#diario{position:fixed;inset:0;z-index:3}}
 </style></head><body><main>
 <section class="fin dia" id="noRete" hidden><div class="tit"><span>OpenICQ</span></div><div class="co"><p><b>Manca la parola della rete.</b></p><p>Apri l’indirizzo completo, compresa la parte dopo «#rete=».</p></div></section>
-<section class="fin dia" id="doppia" hidden><div class="tit"><span>OpenICQ</span></div><div class="co"><p><b>OpenICQ è già aperto.</b></p><p>Usa l’altra scheda, oppure chiudila e ricarica questa.</p></div></section>
+<section class="fin dia" id="doppia" hidden><div class="tit"><span>OpenICQ</span></div><div class="co"><p><b>OpenICQ è aperto in un’altra finestra.</b></p><p>Puoi chiudere questa, oppure continuare qui.</p><button id="usaQui">Continua qui</button></div></section>
 <section class="fin dia" id="ingresso"><div class="tit"><span>OpenICQ · Nuovo utente</span></div><form class="co" id="entra"><label for="mioNome">Il tuo nome</label><input id="mioNome" maxlength="30" required autocomplete="off"><p>Il tuo numero verrà creato su questo telefono.</p><button>Entra</button></form></section>
 <div id="dentro" hidden>
 <section class="fin" id="lista" aria-label="Contatti"><div class="tit"><span id="nome"></span><small id="numero"></small></div><p id="stato" role="status"></p>

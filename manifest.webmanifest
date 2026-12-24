@@ -1,0 +1,32 @@
+{
+ "id": "./",
+ "name": "OpenICQ",
+ "short_name": "OpenICQ",
+ "description": "Messaggi cifrati fra telefoni, attraverso Tor.",
+ "lang": "it",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1b332d",
+ "theme_color": "#24483f",
+ "icons": [
+  {
+   "src": "icone/192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone/maschera.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
