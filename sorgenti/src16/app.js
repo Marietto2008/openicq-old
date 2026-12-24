@@ -3,7 +3,7 @@ import * as nip44 from 'nostr-tools/nip44';
 import {sha256} from '@noble/hashes/sha2.js';
 const $=s=>document.querySelector(s),dorme=ms=>new Promise(r=>setTimeout(r,ms)),T=x=>new TextEncoder().encode(x);
 const RELAY=[['oxtr','ws://oxtrdevav64z64yb7x6rjg4ntzqjhedm5b5zjqulugknhzr46ny2qbad.onion'],['gnostr2','ws://gnostr2jnapk72mnagq3cuykfon73temzp77hcbncn4silgt77boruid.onion']];
-const Q0=new URLSearchParams(location.search),VERSIONE='025',KIND=4243,VIVO=24243,GIORNO=86400;
+const Q0=new URLSearchParams(location.search),VERSIONE='027',KIND=4243,VIVO=24243,GIORNO=86400;
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(''),daHex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),H=x=>/^[0-9a-f]{64}$/.test(x);
 let fermo=false; // un'altra finestra ha preso il posto di questa: non scrivere piu' niente
 const mem=(k,v)=>{if(v===undefined){try{return JSON.parse(localStorage['oicq15_'+k]??'null')}catch{return null}}if(fermo)return;localStorage['oicq15_'+k]=JSON.stringify(v)};
@@ -145,7 +145,7 @@ $('#testo').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:ho
 $('#modulo').onsubmit=e=>{e.preventDefault();const t=$('#testo').value.trim(),g=gente[aperto];if(!t||!g)return;const y={con:g.k,t:t.slice(0,2000),o:Date.now()};y.id=interno(y).id;msg.push(y);suono('invio');salva();$('#testo').value='';nota('messaggio scritto a '+g.n);disegna();spedisciTutto()};
 /* ---------- icona, inviti, aggiornamenti: tutto senza istruzioni ---------- */
 // Se la pagina ha cambiato indirizzo, l'app va riproposta: quella installata prima era un'altra.
-if(mem('percorso')!==location.pathname){if(mem('percorso')||location.pathname.includes('open-itv')){mem('niente',null);mem('installata',null);R=R.filter(x=>x[1]!=='icona installata')}mem('percorso',location.pathname)}
+if(mem('percorso')!==location.pathname){if(mem('percorso')||/open-itv/i.test(location.pathname)){mem('niente',null);mem('installata',null);R=R.filter(x=>x[1]!=='icona installata')}mem('percorso',location.pathname)}
 const comeApp=()=>matchMedia('(display-mode: standalone)').matches;let invito=null;
 const chiediIcona=async()=>{const i=invito;if(!i)return;invito=null;try{await i.prompt();const{outcome}=await i.userChoice;nota('icona: '+(outcome==='accepted'?'accettata':'rifiutata'))}catch(e){nota('icona: '+errore(e))}striscia()};
 // Installata ma ancora nella scheda del browser: un tocco passa alla finestra dell'app.
