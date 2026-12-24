@@ -13,6 +13,7 @@ button:active{border-color:var(--sc) var(--ch) var(--ch) var(--sc)}button:disabl
 input,textarea{font:23px/1.35 Tahoma,Verdana,sans-serif;color:var(--t);background:var(--ch);border:2px solid;border-color:var(--om) #fff #fff var(--om);border-radius:0;padding:8px;width:100%;resize:none;margin:0}
 #stato{font-size:19px;padding:5px 6px 3px;color:var(--sc);flex:none;margin:0}
 #icona{display:flex;align-items:center;gap:6px;background:#f6e3ad;border:1px solid var(--om);padding:4px 4px 4px 9px;margin:2px 0;flex:none}#iconaTesto{flex:1}#mettiIcona{font-weight:700}
+#togli{color:var(--t);font-weight:400;font-size:18px;min-height:44px;margin-right:-5px}.riga .no small{display:block;line-height:1.1}
 #me{display:flex;align-items:baseline;gap:8px;padding:6px 7px 0;flex:none}#me b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#me small{font-size:18px;color:var(--sc)}
 .gr{background:var(--g);font-size:19px;font-weight:700;padding:4px 8px;margin:0;position:sticky;top:0;border-bottom:1px solid var(--om)}
 .riga{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;text-align:left;padding:6px 10px;min-height:64px;font-size:27px}.riga:hover,.riga.qui{background:var(--sel)}
@@ -41,7 +42,7 @@ svg{flex:none;display:block}.busta{animation:l 1s steps(2) infinite}@keyframes l
 <div id="icona" hidden><span id="iconaTesto"></span><button id="mettiIcona">Installa</button><button id="nienteIcona" aria-label="Nascondi">✕</button></div>
 <div class="inc"><div id="gente"></div><p id="vuoto">Chi entra nella rete compare qui da solo.</p></div>
 <div class="giu"><button id="umore" aria-haspopup="true" aria-expanded="false"></button><button id="invita">Invita</button><button id="apriDiario">Rete</button><div class="menu" id="menu" hidden></div></div></section>
-<section class="fin" id="chat" hidden><div class="tit"><button id="indietro" aria-label="Torna ai contatti">◄</button><span id="conChi"></span><small id="suoNumero"></small></div><div class="inc" id="msg" aria-live="polite"></div>
+<section class="fin" id="chat" hidden><div class="tit"><button id="indietro" aria-label="Torna ai contatti">◄</button><span id="conChi"></span><small id="suoNumero"></small><button id="togli">Togli</button></div><div class="inc" id="msg" aria-live="polite"></div>
 <form id="modulo"><label for="testo" id="etichetta">Messaggio</label><textarea id="testo" rows="2" maxlength="2000"></textarea><button>Invia</button></form></section>
 <section class="fin" id="diario" hidden><div class="tit"><span>Registro della rete</span><button id="x" aria-label="Chiudi">✕</button></div><div class="inc"><pre id="registro"></pre></div><button id="provaRelay">Prova altri relay</button><button id="copia">Copia i risultati</button></section>
 </div></main><script type="module">/*APP*/</script></body></html>
