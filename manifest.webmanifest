@@ -1,8 +1,8 @@
 {
  "id": "./",
- "name": "OpenICQ",
- "short_name": "OpenICQ",
- "description": "Messaggi cifrati fra telefoni, attraverso Tor.",
+ "name": "ITV",
+ "short_name": "ITV",
+ "description": "Io Ti Vedo: messaggi cifrati fra telefoni, attraverso Tor.",
  "lang": "it",
  "start_url": "./",
  "scope": "./",

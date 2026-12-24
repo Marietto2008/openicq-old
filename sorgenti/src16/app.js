@@ -3,7 +3,7 @@ import * as nip44 from 'nostr-tools/nip44';
 import {sha256} from '@noble/hashes/sha2.js';
 const $=s=>document.querySelector(s),dorme=ms=>new Promise(r=>setTimeout(r,ms)),T=x=>new TextEncoder().encode(x);
 const RELAY=[['oxtr','ws://oxtrdevav64z64yb7x6rjg4ntzqjhedm5b5zjqulugknhzr46ny2qbad.onion'],['gnostr2','ws://gnostr2jnapk72mnagq3cuykfon73temzp77hcbncn4silgt77boruid.onion']];
-const Q0=new URLSearchParams(location.search),VERSIONE='022',KIND=4243,VIVO=24243,GIORNO=86400;
+const Q0=new URLSearchParams(location.search),VERSIONE='023',KIND=4243,VIVO=24243,GIORNO=86400;
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(''),daHex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),H=x=>/^[0-9a-f]{64}$/.test(x);
 let fermo=false; // un'altra finestra ha preso il posto di questa: non scrivere piu' niente
 const mem=(k,v)=>{if(v===undefined){try{return JSON.parse(localStorage['oicq15_'+k]??'null')}catch{return null}}if(fermo)return;localStorage['oicq15_'+k]=JSON.stringify(v)};
@@ -11,7 +11,7 @@ const errore=e=>String(e?.message||e).slice(0,200),sec=ms=>(ms/1000).toFixed(1).
 /* ---------- registro ---------- */
 let R=mem('reg')||[];const nota=t=>{R.push([Date.now(),t]);R=R.slice(-250);mem('reg',R);disegnaReg()};
 const disegnaReg=()=>{$('#registro').textContent=R.map(([d,t])=>new Date(d).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})+'  '+t).join('\n')};
-$('#copia').onclick=async()=>{const t='OpenICQ prova '+VERSIONE+' · '+(io?.n||'')+'\n'+navigator.userAgent+'\n'+$('#registro').textContent;try{await navigator.clipboard.writeText(t);$('#copia').textContent='Copiato'}catch{getSelection().selectAllChildren($('#registro'));$('#copia').textContent='Testo selezionato: copialo a mano'}};
+$('#copia').onclick=async()=>{const t='ITV prova '+VERSIONE+' · '+(io?.n||'')+'\n'+navigator.userAgent+'\n'+$('#registro').textContent;try{await navigator.clipboard.writeText(t);$('#copia').textContent='Copiato'}catch{getSelection().selectAllChildren($('#registro'));$('#copia').textContent='Testo selezionato: copialo a mano'}};
 /* ---------- identità e rete ----------
    La parola della rete sta dopo il cancelletto dell'indirizzo: il sito che ospita la pagina non la riceve. */
 const m=location.hash.match(/^#rete=([a-z0-9-]{12,64})$/);if(m)mem('rete',m[1]);if(location.hash)history.replaceState(0,'',location.pathname+location.search);
@@ -112,7 +112,7 @@ function disegna(){if(fermo||!io)return;const stat=k=>inLinea(k)?vivi[k].s:'via'
     const mm=msg.filter(q=>q.con===g.k).map(y=>{if(y.da&&!y.v&&!document.hidden){y.v=1;c=1}const p=nodo('p','',y.da?'suo':'mio');p.append(nodo('b',(y.da?g.n:io.n)+' ('+ora(y.o)+')'),nodo('span',y.t),nodo('small',y.da?'arrivato '+ora(y.r):dice(y)));return p});
     box.replaceChildren(...mm);box.dataset.k=g.k;if(basso)box.scrollTop=1e9}
   if(c)salva();
-  const tot=l.reduce((n,g)=>n+nuovi(g.k),0);document.title=(tot?`(${tot}) `:'')+'OpenICQ';
+  const tot=l.reduce((n,g)=>n+nuovi(g.k),0);document.title=(tot?`(${tot}) `:'')+'ITV';
   const firma=JSON.stringify([l.map(g=>[g.k,g.n,stat(g.k),nuovi(g.k)]),aperto,umore]);if(firma===ultima)return;ultima=firma;
   const riga=g=>{const u=stat(g.k),n=nuovi(g.k),b=nodo('button','','riga'+(u==='via'?' via':'')+(n?' nuovo':'')+(g.k===aperto?' qui':''));b.append(lampada(u),nodo('span',g.n,'no'));if(u==='assente'||u==='occupato')b.append(nodo('small',UMORI[u]));if(n)b.append(busta_());b.onclick=()=>{history[history.state?.chat?'replaceState':'pushState']({chat:1},'');aperto=g.k;disegna();if(matchMedia('(min-width:720px)').matches)$('#testo').focus()};return b};
   const su=l.filter(g=>stat(g.k)!=='via'),giu=l.filter(g=>stat(g.k)==='via');
@@ -146,16 +146,16 @@ const comeApp=()=>matchMedia('(display-mode: standalone)').matches;let invito=nu
 const chiediIcona=async()=>{const i=invito;if(!i)return;invito=null;try{await i.prompt();const{outcome}=await i.userChoice;nota('icona: '+(outcome==='accepted'?'accettata':'rifiutata'))}catch(e){nota('icona: '+errore(e))}striscia()};
 // Installata ma ancora nella scheda del browser: un tocco passa alla finestra dell'app.
 const installata=()=>!!mem('installata')||R.some(x=>x[1]==='icona installata');
-function apriApp(){nota('passo alla finestra di OpenICQ');location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end'}
-function striscia(){if(installata()&&!comeApp()&&io){$('#icona').hidden=false;$('#mettiIcona').hidden=false;$('#mettiIcona').textContent='Apri';$('#iconaTesto').textContent='OpenICQ è già fra le tue app';return}$('#mettiIcona').textContent='Installa';const f=/Firefox\//.test(navigator.userAgent)&&/Android/.test(navigator.userAgent),no=comeApp()||mem('niente')||!io;$('#icona').hidden=no||!(invito||f);$('#mettiIcona').hidden=!invito;$('#iconaTesto').textContent=invito?'Tieni OpenICQ tra le tue app':'Per avere l’icona: menu ⋮ di Firefox, poi Installa'}
+function apriApp(){nota('passo alla finestra di ITV');location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end'}
+function striscia(){if(installata()&&!comeApp()&&io){$('#icona').hidden=false;$('#mettiIcona').hidden=false;$('#mettiIcona').textContent='Apri';$('#iconaTesto').textContent='ITV è già fra le tue app';return}$('#mettiIcona').textContent='Installa';const f=/Firefox\//.test(navigator.userAgent)&&/Android/.test(navigator.userAgent),no=comeApp()||mem('niente')||!io;$('#icona').hidden=no||!(invito||f);$('#mettiIcona').hidden=!invito;$('#iconaTesto').textContent=invito?'Tieni ITV tra le tue app':'Per avere l’icona: menu ⋮ di Firefox, poi Installa'}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();invito=e;if(mem('installata')){mem('installata',null);R=R.filter(x=>x[1]!=='icona installata');mem('reg',R)}striscia()});addEventListener('appinstalled',()=>{nota('icona installata');mem('installata',1);striscia()});
 $('#mettiIcona').onclick=()=>installata()?apriApp():chiediIcona();$('#nienteIcona').onclick=()=>{mem('niente',1);if(installata())$('#icona').hidden=true;else striscia()};
-$('#invita').onclick=async()=>{const url=location.origin+location.pathname+'#rete='+rete,b=$('#invita');try{if(navigator.share)await navigator.share({title:'OpenICQ',text:'Scrivimi su OpenICQ:',url});else{await navigator.clipboard.writeText(url);b.textContent='Link copiato';setTimeout(()=>b.textContent='Invita',2500)}}catch{}};
+$('#invita').onclick=async()=>{const url=location.origin+location.pathname+'#rete='+rete,b=$('#invita');try{if(navigator.share)await navigator.share({title:'ITV',text:'Scrivimi su ITV:',url});else{await navigator.clipboard.writeText(url);b.textContent='Link copiato';setTimeout(()=>b.textContent='Invita',2500)}}catch{}};
 let ultimoControllo=0;async function aggiorna(){if(fermo||document.hidden||Date.now()-ultimoControllo<300000)return;ultimoControllo=Date.now();try{const x=await fetch('versione.txt?'+Date.now(),{cache:'no-store'});if(!x.ok)return;const v=(await x.text()).trim();if(!/^[0-9a-z]{1,12}$/.test(v)||v===VERSIONE||sessionStorage.oicqV===v)return;
   if($('#testo').value||inCorso){ultimoControllo=0;return}sessionStorage.oicqV=v;nota('versione '+v+' disponibile, aggiorno');location.replace(location.pathname+'?v='+v)}catch{}}
 setInterval(aggiorna,60000);
 /* ---------- ingresso ---------- */
-// OpenICQ non manda avvisi. Chi aveva provato le versioni con il trillo viene ripulito qui.
+// ITV non manda avvisi. Chi aveva provato le versioni con il trillo viene ripulito qui.
 async function ripulisci(){try{for(const g of await navigator.serviceWorker?.getRegistrations()||[]){if(!g.scope.startsWith(new URL('.',location.href).href))continue;await(await g.pushManager?.getSubscription())?.unsubscribe();await g.unregister();nota('avvisi rimossi')}}catch(e){nota('pulizia avvisi: '+errore(e))}
   if(io?.push){delete io.push;mem('io',io);mem('scheda',null)}for(const g of Object.values(gente)){delete g.e;delete g.p;delete g.a}salva()}
 let luce;const accendi=async()=>{try{luce=await navigator.wakeLock?.request('screen')}catch{}};
