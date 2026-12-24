@@ -11,7 +11,7 @@ const errore=e=>String(e?.message||e).slice(0,200),sec=ms=>(ms/1000).toFixed(1).
 /* ---------- registro ---------- */
 let R=mem('reg')||[];const nota=t=>{R.push([Date.now(),t]);R=R.slice(-250);mem('reg',R);disegnaReg()};
 const disegnaReg=()=>{$('#registro').textContent=R.map(([d,t])=>new Date(d).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})+'  '+t).join('\n')};
-$('#copia').onclick=async()=>{const t='OpenICQ prova 015 · '+(io?.n||'')+'\n'+navigator.userAgent+'\n'+$('#registro').textContent;try{await navigator.clipboard.writeText(t);$('#copia').textContent='Copiato'}catch{getSelection().selectAllChildren($('#registro'));$('#copia').textContent='Testo selezionato: copialo a mano'}};
+$('#copia').onclick=async()=>{const t='OpenICQ prova 015b · '+(io?.n||'')+'\n'+navigator.userAgent+'\n'+$('#registro').textContent;try{await navigator.clipboard.writeText(t);$('#copia').textContent='Copiato'}catch{getSelection().selectAllChildren($('#registro'));$('#copia').textContent='Testo selezionato: copialo a mano'}};
 /* ---------- identità e rete ----------
    La parola della rete sta dopo il cancelletto dell'indirizzo: il sito che ospita la pagina non la riceve. */
 const m=location.hash.match(/^#rete=([a-z0-9-]{12,64})$/);if(m)mem('rete',m[1]);if(location.hash)history.replaceState(0,'',location.pathname+location.search);
@@ -26,19 +26,19 @@ setInterval(()=>stato(),1000);
 let tor_=null;
 const tor=()=>tor_??=(async()=>{const t=performance.now();di('Entro in Tor, la prima volta servono alcuni minuti…');const w=await import(new URL('tor/webtor_wasm.js',location.href).href);await w.default();
   let seme;try{seme=await db('readonly',s=>s.get('seme'));const d=seme&&w.describeDirectory(seme);if(d&&(Date.now()>+new Date(d.validUntil)||d.timePeriodAt(Date.now())!==d.timePeriod))seme=undefined}catch{seme=undefined}
-  let mb=0;const c=await w.WebtorClient.create({directorySeed:seme,connectionTimeoutMs:600000,onLog:(m,l)=>{if(l==='warn'||l==='error')nota('Tor '+l+': '+String(m).slice(0,140))},onDirectoryChange:x=>{mb=x.length/1e6;db('readwrite',s=>s.put(x,'seme')).catch(()=>{})}});
+  let mb=0;const c=await w.WebtorClient.create({directorySeed:seme,connectionTimeoutMs:600000,onLog:(m,l)=>{if((l==='warn'||l==='error')&&!/HSDir/.test(m))nota('Tor '+l+': '+String(m).slice(0,140))},onDirectoryChange:x=>{mb=x.length/1e6;db('readwrite',s=>s.put(x,'seme')).catch(()=>{})}});
   nota(`entrato in Tor in ${sec(performance.now()-t)} · ${mb?`elenco scaricato, ${mb.toFixed(1)} MB`:'elenco già in memoria'}`);di('Cerco i relay…');return c})().catch(e=>{tor_=null;throw e});
 class Canale{ // un collegamento stabile per relay: riceve in tempo reale e conferma le spedizioni
-  constructor(n,u){this.n=n;this.u=u;this.ok=new Map();this.pronto=false}
-  async vivi(){for(let att=4000;;att=Math.min(att*2,60000)){
+  constructor(n,u){this.n=n;this.u=u;this.ok=new Map();this.pronto=false;this.mai=true}
+  async vivi(){for(let att=4000;;att=Math.min(att*2,this.mai?600000:60000)){
     try{const c=await tor(),t=performance.now();this.w=await c.connectWebSocket(this.u,{timeoutMs:120000});
       await this.w.send(JSON.stringify(['REQ','q',{kinds:[KIND],'#t':[STANZA,io.c],limit:300}]));
       for(;;){const x=await this.w.receive();if(!x)throw Error('collegamento chiuso');if(x.type!=='text')continue;let j;try{j=JSON.parse(x.text)}catch{continue}
         if(j[0]==='EVENT'&&j[2])arriva(j[2],this.n);
         else if(j[0]==='OK'){this.ok.get(j[1])?.([j[2],j[3]]);this.ok.delete(j[1])}
         else if(j[0]==='CLOSED')throw Error('lettura rifiutata: '+j[2]);
-        else if(j[0]==='EOSE'){att=4000;this.pronto=true;nota(`relay ${this.n}: collegato in ${sec(performance.now()-t)}`);stato();disegna();spedisciTutto()}}}
-    catch(e){nota(`relay ${this.n}: ${this.pronto?'':'ERRORE '}${errore(e)}`);if(!canali.some(c=>c!==this&&c.pronto)){fase='';di('Non collegato, riprovo…')}}
+        else if(j[0]==='EOSE'){att=4000;this.pronto=true;this.mai=false;nota(`relay ${this.n}: collegato in ${sec(performance.now()-t)}`);stato();disegna();spedisciTutto()}}}
+    catch(e){nota(`relay ${this.n}: ${this.pronto?'':'ERRORE '}${/HTTP 404/.test(errore(e))?'non pubblicato nella rete Tor, spento o irraggiungibile':errore(e)}`);if(!canali.some(c=>c!==this&&c.pronto)){fase='';di('Non collegato, riprovo…')}}
     this.pronto=false;for(const f of this.ok.values())f([false,'collegamento perso']);this.ok.clear();this.w?.close?.().catch(()=>{});stato();await dorme(att)}}
   async manda(ev){if(!this.pronto)return[false,'non collegato'];const p=new Promise(r=>{this.ok.set(ev.id,r);setTimeout(()=>r([false,'nessuna conferma']),60000)});try{await this.w.send(JSON.stringify(['EVENT',ev]))}catch(e){return[false,errore(e)]}return p}}
 const canali=RELAY.map(r=>new Canale(...r));
@@ -102,8 +102,9 @@ async function rinnova(){try{const p=await avvisi();if(p.e!==io.push?.e){io.push
 let luce;const accendi=async()=>{try{luce=await navigator.wakeLock?.request('screen')}catch{}};
 function parti(){$('#ingresso').hidden=true;$('#dentro').hidden=false;$('#nome').textContent=io.n;disegna();di('Avvio…');accendi();canali.forEach(c=>c.vivi())}
 $('#entra').onsubmit=async e=>{e.preventDefault();const n=$('#mioNome').value.trim();if(!n)return;$('#entra button').disabled=true;const s=generateSecretKey();io={n:n.slice(0,30),s:hex(s),k:getPublicKey(s),c:hex(crypto.getRandomValues(new Uint8Array(16)))};await rinnova();mem('io',io);nota('entrato come '+io.n);parti()};
-document.addEventListener('visibilitychange',()=>{nota(document.hidden?'pagina nascosta':'pagina visibile');if(!document.hidden){disegna();accendi()}});
-$('#ff').hidden=/Firefox\//.test(navigator.userAgent);disegnaReg();
+const leggiTrilli=async()=>{try{const l=await db('readonly',s=>s.get('trilli'))||[],da=mem('trilli')||0;for(const[q,e]of l)if(q>da){nota(`avviso arrivato alle ${new Date(q).toLocaleTimeString('it-IT')} · ${e}`);mem('trilli',q)}}catch{}};
+document.addEventListener('visibilitychange',()=>{nota(document.hidden?'pagina nascosta':'pagina visibile');if(!document.hidden){leggiTrilli();disegna();accendi()}});
+$('#ff').hidden=/Firefox\//.test(navigator.userAgent);disegnaReg();leggiTrilli();
 if(new URLSearchParams(location.search).get('da')==='trillo'){nota('aperta toccando l’avviso');history.replaceState(0,'',location.pathname)}
 (async()=>{if(!rete){$('#ingresso').hidden=true;$('#noRete').hidden=false;return}
   if(navigator.locks){const solo=await new Promise(r=>navigator.locks.request('oicq15',{ifAvailable:true},l=>{r(!!l);return l?new Promise(()=>{}):0}));if(!solo){$('#ingresso').hidden=true;$('#doppia').hidden=false;return}}
