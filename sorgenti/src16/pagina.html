@@ -12,6 +12,7 @@ button:active{border-color:var(--sc) var(--ch) var(--ch) var(--sc)}button:disabl
 .inc{background:var(--ch);border:2px solid;border-color:var(--om) #fff #fff var(--om);overflow:auto;flex:1;margin:3px 0}
 input,textarea{font:16px/1.35 Tahoma,Verdana,sans-serif;color:var(--t);background:var(--ch);border:2px solid;border-color:var(--om) #fff #fff var(--om);border-radius:0;padding:8px;width:100%;resize:none;margin:0}
 #stato{font-size:13px;padding:5px 6px 3px;color:var(--sc);flex:none;margin:0}
+#icona{display:flex;align-items:center;gap:6px;background:#f6e3ad;border:1px solid var(--om);padding:4px 4px 4px 9px;margin:2px 0;flex:none}#iconaTesto{flex:1}#mettiIcona{font-weight:700}
 .gr{background:var(--g);font-size:13px;font-weight:700;padding:4px 8px;margin:0;position:sticky;top:0;border-bottom:1px solid var(--om)}
 .riga{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;text-align:left;padding:4px 9px;min-height:44px}.riga:hover,.riga.qui{background:var(--sel)}
 .riga .no{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.riga.via .no{color:var(--n)}.riga small{color:var(--n);font-size:13px}.riga.nuovo .no{font-weight:700}
@@ -23,6 +24,7 @@ svg{flex:none;display:block}.busta{animation:l 1s steps(2) infinite}@keyframes l
 .dia{margin:auto;width:min(360px,94vw);height:auto}.dia .co{padding:14px 12px;display:grid;gap:10px}.dia p{margin:0}.dia label{font-weight:700}.dia button{justify-self:end;min-width:110px}
 #registro{margin:0;padding:8px;font:12.5px/1.4 monospace;white-space:pre-wrap;overflow-wrap:anywhere}#x,#indietro{min-height:34px;min-width:44px;padding:0 8px;margin-right:-5px}#indietro{margin:0 2px 0 -5px}#x{color:var(--t)}#indietro{color:var(--t)}
 #dentro{display:contents}
+@media(min-width:720px){.giu>button{padding:4px 8px}}
 @media(max-width:719px){#dentro.parla #lista{display:none}}
 @media(min-width:720px){main{padding:28px;gap:14px;align-items:flex-start}#lista{width:262px;height:min(640px,100%)}#chat{width:min(520px,100%);height:min(460px,100%)}#diario{width:min(520px,100%);height:min(460px,100%)}}
 @media(max-width:719px){#diario{position:fixed;inset:0;z-index:3}}
@@ -32,8 +34,9 @@ svg{flex:none;display:block}.busta{animation:l 1s steps(2) infinite}@keyframes l
 <section class="fin dia" id="ingresso"><div class="tit"><span>OpenICQ · Nuovo utente</span></div><form class="co" id="entra"><label for="mioNome">Il tuo nome</label><input id="mioNome" maxlength="30" required autocomplete="off"><p>Il tuo numero verrà creato su questo telefono.</p><button>Entra</button></form></section>
 <div id="dentro" hidden>
 <section class="fin" id="lista" aria-label="Contatti"><div class="tit"><span id="nome"></span><small id="numero"></small></div><p id="stato" role="status"></p>
+<div id="icona" hidden><span id="iconaTesto"></span><button id="mettiIcona">Installa</button><button id="nienteIcona" aria-label="Nascondi">✕</button></div>
 <div class="inc"><div id="gente"></div><p id="vuoto">Chi entra nella rete compare qui da solo.</p></div>
-<div class="giu"><button id="umore" aria-haspopup="true" aria-expanded="false"></button><button id="apriDiario">Rete</button><div class="menu" id="menu" hidden></div></div></section>
+<div class="giu"><button id="umore" aria-haspopup="true" aria-expanded="false"></button><button id="invita">Invita</button><button id="apriDiario">Rete</button><div class="menu" id="menu" hidden></div></div></section>
 <section class="fin" id="chat" hidden><div class="tit"><button id="indietro" aria-label="Torna ai contatti">◄</button><span id="conChi"></span><small id="suoNumero"></small></div><div class="inc" id="msg" aria-live="polite"></div>
 <form id="modulo"><label for="testo" id="etichetta">Messaggio</label><textarea id="testo" rows="2" maxlength="2000"></textarea><button>Invia</button></form></section>
 <section class="fin" id="diario" hidden><div class="tit"><span>Registro della rete</span><button id="x" aria-label="Chiudi">✕</button></div><div class="inc"><pre id="registro"></pre></div><button id="provaRelay">Prova altri relay</button><button id="copia">Copia i risultati</button></section>

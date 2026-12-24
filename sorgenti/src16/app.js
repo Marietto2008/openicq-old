@@ -3,7 +3,7 @@ import * as nip44 from 'nostr-tools/nip44';
 import {sha256} from '@noble/hashes/sha2.js';
 const $=s=>document.querySelector(s),dorme=ms=>new Promise(r=>setTimeout(r,ms)),T=x=>new TextEncoder().encode(x);
 const RELAY=[['oxtr','ws://oxtrdevav64z64yb7x6rjg4ntzqjhedm5b5zjqulugknhzr46ny2qbad.onion'],['gnostr2','ws://gnostr2jnapk72mnagq3cuykfon73temzp77hcbncn4silgt77boruid.onion']];
-const KIND=4243,VIVO=24243,GIORNO=86400;
+const Q0=new URLSearchParams(location.search),VERSIONE='019',KIND=4243,VIVO=24243,GIORNO=86400;
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(''),daHex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),H=x=>/^[0-9a-f]{64}$/.test(x);
 let fermo=false; // un'altra finestra ha preso il posto di questa: non scrivere piu' niente
 const mem=(k,v)=>{if(v===undefined){try{return JSON.parse(localStorage['oicq15_'+k]??'null')}catch{return null}}if(fermo)return;localStorage['oicq15_'+k]=JSON.stringify(v)};
@@ -11,7 +11,7 @@ const errore=e=>String(e?.message||e).slice(0,200),sec=ms=>(ms/1000).toFixed(1).
 /* ---------- registro ---------- */
 let R=mem('reg')||[];const nota=t=>{R.push([Date.now(),t]);R=R.slice(-250);mem('reg',R);disegnaReg()};
 const disegnaReg=()=>{$('#registro').textContent=R.map(([d,t])=>new Date(d).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})+'  '+t).join('\n')};
-$('#copia').onclick=async()=>{const t='OpenICQ prova 018 · '+(io?.n||'')+'\n'+navigator.userAgent+'\n'+$('#registro').textContent;try{await navigator.clipboard.writeText(t);$('#copia').textContent='Copiato'}catch{getSelection().selectAllChildren($('#registro'));$('#copia').textContent='Testo selezionato: copialo a mano'}};
+$('#copia').onclick=async()=>{const t='OpenICQ prova '+VERSIONE+' · '+(io?.n||'')+'\n'+navigator.userAgent+'\n'+$('#registro').textContent;try{await navigator.clipboard.writeText(t);$('#copia').textContent='Copiato'}catch{getSelection().selectAllChildren($('#registro'));$('#copia').textContent='Testo selezionato: copialo a mano'}};
 /* ---------- identità e rete ----------
    La parola della rete sta dopo il cancelletto dell'indirizzo: il sito che ospita la pagina non la riceve. */
 const m=location.hash.match(/^#rete=([a-z0-9-]{12,64})$/);if(m)mem('rete',m[1]);if(location.hash)history.replaceState(0,'',location.pathname+location.search);
@@ -73,7 +73,7 @@ function arriva(ev,via){if(!ev||visti.has(ev.id)&&ev.tags.some(t=>t[1]===io.c))r
 const attesa=[];
 /* ---------- invio ---------- */
 // Sul relay una copia dura 7 giorni: finche' non risulta consegnata, chi scrive la rinnova alla prima apertura dopo 5.
-const RINNOVO=(+new URLSearchParams(location.search).get('rinnovo')||5*GIORNO)*1000,daMandare=q=>!q.da&&!q.letto&&(!q.su||Date.now()-(q.dep||q.o)>RINNOVO);
+const RINNOVO=(+Q0.get('rinnovo')||5*GIORNO)*1000,daMandare=q=>!q.da&&!q.letto&&(!q.su||Date.now()-(q.dep||q.o)>RINNOVO);
 const interno=y=>finalizeEvent({kind:14,created_at:Math.floor(y.o/1000),tags:[['p',y.con],['ms',String(y.o)]],content:y.t},daHex(io.s)); // stesso contenuto, stesso id: chi lo ha gia' non lo vede doppio
 // Tutto cio' che manca viene riletto dalla memoria a ogni giro; una richiesta arrivata durante un giro ne fa partire un altro.
 let inCorso=false,ancora=false,timer=0;
@@ -141,15 +141,25 @@ $('#apriDiario').onclick=()=>{if(!history.state?.chat)history.pushState({chat:1}
 addEventListener('popstate',()=>{$('#diario').hidden=true;aperto=null;disegna()});$('#indietro').onclick=()=>{if(history.state?.chat)history.back();else{aperto=null;disegna()}};$('#usaQui').onclick=()=>location.reload();
 $('#testo').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();$('#modulo').requestSubmit()}};
 $('#modulo').onsubmit=e=>{e.preventDefault();const t=$('#testo').value.trim(),g=gente[aperto];if(!t||!g)return;const y={con:g.k,t:t.slice(0,2000),o:Date.now()};y.id=interno(y).id;msg.push(y);suono('invio');salva();$('#testo').value='';nota('messaggio scritto a '+g.n);disegna();spedisciTutto()};
+/* ---------- icona, inviti, aggiornamenti: tutto senza istruzioni ---------- */
+const comeApp=()=>matchMedia('(display-mode: standalone)').matches;let invito=null;
+const chiediIcona=async()=>{const i=invito;if(!i)return;invito=null;try{await i.prompt();const{outcome}=await i.userChoice;nota('icona: '+(outcome==='accepted'?'accettata':'rifiutata'))}catch(e){nota('icona: '+errore(e))}striscia()};
+function striscia(){const f=/Firefox\//.test(navigator.userAgent)&&/Android/.test(navigator.userAgent),no=comeApp()||mem('niente')||!io;$('#icona').hidden=no||!(invito||f);$('#mettiIcona').hidden=!invito;$('#iconaTesto').textContent=invito?'Tieni OpenICQ tra le tue app':'Per avere l’icona: menu ⋮ di Firefox, poi Installa'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();invito=e;striscia()});addEventListener('appinstalled',()=>{nota('icona installata');mem('niente',1);striscia()});
+$('#mettiIcona').onclick=chiediIcona;$('#nienteIcona').onclick=()=>{mem('niente',1);striscia()};
+$('#invita').onclick=async()=>{const url=location.origin+location.pathname+'#rete='+rete,b=$('#invita');try{if(navigator.share)await navigator.share({title:'OpenICQ',text:'Scrivimi su OpenICQ:',url});else{await navigator.clipboard.writeText(url);b.textContent='Link copiato';setTimeout(()=>b.textContent='Invita',2500)}}catch{}};
+let ultimoControllo=0;async function aggiorna(){if(fermo||document.hidden||Date.now()-ultimoControllo<300000)return;ultimoControllo=Date.now();try{const x=await fetch('versione.txt?'+Date.now(),{cache:'no-store'});if(!x.ok)return;const v=(await x.text()).trim();if(!/^[0-9a-z]{1,12}$/.test(v)||v===VERSIONE||sessionStorage.oicqV===v)return;
+  if($('#testo').value||inCorso){ultimoControllo=0;return}sessionStorage.oicqV=v;nota('versione '+v+' disponibile, aggiorno');location.replace(location.pathname+'?v='+v)}catch{}}
+setInterval(aggiorna,60000);
 /* ---------- ingresso ---------- */
 // OpenICQ non manda avvisi. Chi aveva provato le versioni con il trillo viene ripulito qui.
 async function ripulisci(){try{for(const g of await navigator.serviceWorker?.getRegistrations()||[]){if(!g.scope.startsWith(new URL('.',location.href).href))continue;await(await g.pushManager?.getSubscription())?.unsubscribe();await g.unregister();nota('avvisi rimossi')}}catch(e){nota('pulizia avvisi: '+errore(e))}
   if(io?.push){delete io.push;mem('io',io);mem('scheda',null)}for(const g of Object.values(gente)){delete g.e;delete g.p;delete g.a}salva()}
 let luce;const accendi=async()=>{try{luce=await navigator.wakeLock?.request('screen')}catch{}};
-function parti(){$('#ingresso').hidden=true;$('#dentro').hidden=false;$('#nome').textContent=io.n;$('#numero').textContent=numero(io.k);disegna();di('Avvio…');accendi();canali.forEach(c=>c.vivi())}
-$('#entra').onsubmit=e=>{e.preventDefault();const n=$('#mioNome').value.trim();if(!n)return;$('#entra button').disabled=true;const s=generateSecretKey();io={n:n.slice(0,30),s:hex(s),k:getPublicKey(s),c:hex(crypto.getRandomValues(new Uint8Array(16)))};mem('io',io);nota('entrato come '+io.n);parti()};
-document.addEventListener('visibilitychange',()=>{nota(document.hidden?'pagina nascosta':'pagina visibile');if(document.hidden)batti(true);else{batti();if(!canali.some(c=>c.pronto))canali.forEach(c=>c.sveglia?.());disegna();accendi()}});
-if(history.state)history.replaceState(null,'');disegnaReg();
+function parti(){$('#ingresso').hidden=true;$('#dentro').hidden=false;$('#nome').textContent=io.n;$('#numero').textContent=numero(io.k);disegna();di('Avvio…');accendi();canali.forEach(c=>c.vivi());striscia();aggiorna();navigator.storage?.persist?.().catch(()=>{})}
+$('#entra').onsubmit=e=>{e.preventDefault();const n=$('#mioNome').value.trim();if(!n)return;$('#entra button').disabled=true;const s=generateSecretKey();io={n:n.slice(0,30),s:hex(s),k:getPublicKey(s),c:hex(crypto.getRandomValues(new Uint8Array(16)))};mem('io',io);nota('entrato come '+io.n);chiediIcona();parti()};
+document.addEventListener('visibilitychange',()=>{nota(document.hidden?'pagina nascosta':'pagina visibile');if(document.hidden)batti(true);else{aggiorna();batti();if(!canali.some(c=>c.pronto))canali.forEach(c=>c.sveglia?.());disegna();accendi()}});
+if(history.state||location.search)history.replaceState(null,'',location.pathname);disegnaReg();
 (async()=>{if(!rete){$('#ingresso').hidden=true;$('#noRete').hidden=false;return}
   // Vale sempre l'ultima finestra aperta: la precedente si ferma e lascia il posto.
   if(navigator.locks)await new Promise(ok=>{navigator.locks.request('oicq15',{steal:true},()=>{ok();return new Promise(()=>{})}).catch(()=>{fermo=true;$('#dentro').hidden=true;$('#ingresso').hidden=true;$('#doppia').hidden=false;tor_?.then(c=>c.close()).catch(()=>{});for(const c of canali){c.pronto=false;c.sveglia?.()}})});
