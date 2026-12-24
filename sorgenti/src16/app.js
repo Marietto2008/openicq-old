@@ -3,7 +3,7 @@ import * as nip44 from 'nostr-tools/nip44';
 import {sha256} from '@noble/hashes/sha2.js';
 const $=s=>document.querySelector(s),dorme=ms=>new Promise(r=>setTimeout(r,ms)),T=x=>new TextEncoder().encode(x);
 const RELAY=[['oxtr','ws://oxtrdevav64z64yb7x6rjg4ntzqjhedm5b5zjqulugknhzr46ny2qbad.onion'],['gnostr2','ws://gnostr2jnapk72mnagq3cuykfon73temzp77hcbncn4silgt77boruid.onion']];
-const Q0=new URLSearchParams(location.search),VERSIONE='020',KIND=4243,VIVO=24243,GIORNO=86400;
+const Q0=new URLSearchParams(location.search),VERSIONE='021',KIND=4243,VIVO=24243,GIORNO=86400;
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(''),daHex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),H=x=>/^[0-9a-f]{64}$/.test(x);
 let fermo=false; // un'altra finestra ha preso il posto di questa: non scrivere piu' niente
 const mem=(k,v)=>{if(v===undefined){try{return JSON.parse(localStorage['oicq15_'+k]??'null')}catch{return null}}if(fermo)return;localStorage['oicq15_'+k]=JSON.stringify(v)};
@@ -164,7 +164,9 @@ $('#entra').onsubmit=e=>{e.preventDefault();const n=$('#mioNome').value.trim();i
 document.addEventListener('visibilitychange',()=>{nota(document.hidden?'pagina nascosta':'pagina visibile');if(document.hidden)batti(true);else{aggiorna();batti();if(!canali.some(c=>c.pronto))canali.forEach(c=>c.sveglia?.());disegna();accendi()}});
 if(history.state||location.search)history.replaceState(null,'',location.pathname);disegnaReg();
 (async()=>{if(!rete){$('#ingresso').hidden=true;$('#noRete').hidden=false;return}
-  // Vale sempre l'ultima finestra aperta: la precedente si ferma e lascia il posto.
+  // Funziona la finestra che si sta guardando: tornando davanti riprende il posto da sola. Una scheda nascosta non lo prende mai.
+  if(document.hidden)await new Promise(r=>document.addEventListener('visibilitychange',function f(){if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}}));
+  const riprendi=()=>{if(fermo&&!document.hidden)location.reload()};document.addEventListener('visibilitychange',riprendi);addEventListener('focus',riprendi);addEventListener('pageshow',e=>{if(e.persisted)riprendi()});
   if(navigator.locks)await new Promise(ok=>{navigator.locks.request('oicq15',{steal:true},()=>{ok();return new Promise(()=>{})}).catch(()=>{fermo=true;$('#dentro').hidden=true;$('#ingresso').hidden=true;$('#doppia').hidden=false;tor_?.then(c=>c.close()).catch(()=>{});for(const c of canali){c.pronto=false;c.sveglia?.()}})});
   io=mem('io');gente=mem('gente')||{};msg=mem('msg')||[];
   await ripulisci();if(io)parti()})();
