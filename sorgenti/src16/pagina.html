@@ -1,0 +1,40 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#24483f"><title>OpenICQ</title>
+<style>
+:root{--g:#d3d1c7;--ch:#fbfaf4;--om:#8d8b80;--sc:#4b4a43;--t:#1c1c18;--b:#24483f;--b2:#3f7a68;--amb:#e8a51c;--n:#5e5c53;--sel:#dfe9df;color-scheme:light}
+[hidden]{display:none!important}*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{margin:0;background:#1b332d;color:var(--t);font:15px/1.35 Tahoma,Verdana,"DejaVu Sans",sans-serif}
+main{height:100dvh;display:flex}
+.fin{background:var(--g);border:2px solid;border-color:var(--ch) var(--sc) var(--sc) var(--ch);display:flex;flex-direction:column;width:100%;height:100%;padding:3px}
+.tit{background:linear-gradient(90deg,var(--b),var(--b2));color:#fff;display:flex;align-items:center;gap:6px;padding:0 8px;min-height:38px;font-weight:700;flex:none}
+.tit span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tit small{font-weight:400;font-size:13px;white-space:nowrap}
+button{font:inherit;color:inherit;background:var(--g);border:2px solid;border-color:var(--ch) var(--sc) var(--sc) var(--ch);min-height:44px;padding:4px 12px;border-radius:0;cursor:pointer}
+button:active{border-color:var(--sc) var(--ch) var(--ch) var(--sc)}button:disabled{color:var(--om)}:focus-visible{outline:2px dotted var(--t);outline-offset:-5px}
+.inc{background:var(--ch);border:2px solid;border-color:var(--om) #fff #fff var(--om);overflow:auto;flex:1;margin:3px 0}
+input,textarea{font:16px/1.35 Tahoma,Verdana,sans-serif;color:var(--t);background:var(--ch);border:2px solid;border-color:var(--om) #fff #fff var(--om);border-radius:0;padding:8px;width:100%;resize:none;margin:0}
+#stato{font-size:13px;padding:5px 6px 3px;color:var(--sc);flex:none;margin:0}
+.gr{background:var(--g);font-size:13px;font-weight:700;padding:4px 8px;margin:0;position:sticky;top:0;border-bottom:1px solid var(--om)}
+.riga{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;text-align:left;padding:4px 9px;min-height:44px}.riga:hover,.riga.qui{background:var(--sel)}
+.riga .no{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.riga.via .no{color:var(--n)}.riga small{color:var(--n);font-size:13px}.riga.nuovo .no{font-weight:700}
+svg{flex:none;display:block}.busta{animation:l 1s steps(2) infinite}@keyframes l{50%{opacity:.15}}.cerca svg{animation:l .9s steps(2) infinite}@media(prefers-reduced-motion:reduce){.busta,.cerca svg{animation:none}}
+.giu{display:flex;gap:3px;flex:none;position:relative}.giu>button{display:flex;align-items:center;gap:8px}#umore{flex:1}
+.menu{position:absolute;bottom:47px;left:0;background:var(--g);border:2px solid;border-color:var(--ch) var(--sc) var(--sc) var(--ch);width:215px;z-index:2;padding:2px}.menu button{display:flex;align-items:center;gap:9px;border:0;width:100%;text-align:left}.menu button:hover{background:var(--b);color:#fff}
+#vuoto{padding:12px;color:var(--n);margin:0}#msg{padding:8px 10px}#msg p{margin:0 0 10px;overflow-wrap:anywhere;white-space:pre-wrap}#msg b{display:block;font-size:13px}#msg .mio b{color:#1e5f8f}#msg .suo b{color:#9c3322}#msg small{display:block;color:var(--n);font-size:12.5px}
+#modulo{display:grid;grid-template-columns:1fr auto;gap:3px;flex:none}#modulo button{font-weight:700}#modulo label{grid-column:1/-1;font-size:13px;padding:3px 4px 0}
+.dia{margin:auto;width:min(360px,94vw);height:auto}.dia .co{padding:14px 12px;display:grid;gap:10px}.dia p{margin:0}.dia label{font-weight:700}.dia button{justify-self:end;min-width:110px}
+#registro{margin:0;padding:8px;font:12.5px/1.4 monospace;white-space:pre-wrap;overflow-wrap:anywhere}#x,#indietro{min-height:34px;min-width:44px;padding:0 8px;margin-right:-5px}#indietro{margin:0 2px 0 -5px}#x{color:var(--t)}#indietro{color:var(--t)}
+#dentro{display:contents}
+@media(max-width:719px){#dentro.parla #lista{display:none}}
+@media(min-width:720px){main{padding:28px;gap:14px;align-items:flex-start}#lista{width:262px;height:min(640px,100%)}#chat{width:min(520px,100%);height:min(460px,100%)}#diario{width:min(520px,100%);height:min(460px,100%)}}
+@media(max-width:719px){#diario{position:fixed;inset:0;z-index:3}}
+</style></head><body><main>
+<section class="fin dia" id="noRete" hidden><div class="tit"><span>OpenICQ</span></div><div class="co"><p><b>Manca la parola della rete.</b></p><p>Apri l’indirizzo completo, compresa la parte dopo «#rete=».</p></div></section>
+<section class="fin dia" id="doppia" hidden><div class="tit"><span>OpenICQ</span></div><div class="co"><p><b>OpenICQ è già aperto.</b></p><p>Usa l’altra scheda, oppure chiudila e ricarica questa.</p></div></section>
+<section class="fin dia" id="ingresso"><div class="tit"><span>OpenICQ · Nuovo utente</span></div><form class="co" id="entra"><label for="mioNome">Il tuo nome</label><input id="mioNome" maxlength="30" required autocomplete="off"><p>Il tuo numero verrà creato su questo telefono.</p><button>Entra</button></form></section>
+<div id="dentro" hidden>
+<section class="fin" id="lista" aria-label="Contatti"><div class="tit"><span id="nome"></span><small id="numero"></small></div><p id="stato" role="status"></p>
+<div class="inc"><div id="gente"></div><p id="vuoto">Chi entra nella rete compare qui da solo.</p></div>
+<div class="giu"><button id="umore" aria-haspopup="true" aria-expanded="false"></button><button id="apriDiario">Rete</button><div class="menu" id="menu" hidden></div></div></section>
+<section class="fin" id="chat" hidden><div class="tit"><button id="indietro" aria-label="Torna ai contatti">◄</button><span id="conChi"></span><small id="suoNumero"></small></div><div class="inc" id="msg" aria-live="polite"></div>
+<form id="modulo"><label for="testo" id="etichetta">Messaggio</label><textarea id="testo" rows="2" maxlength="2000"></textarea><button>Invia</button></form></section>
+<section class="fin" id="diario" hidden><div class="tit"><span>Registro della rete</span><button id="x" aria-label="Chiudi">✕</button></div><div class="inc"><pre id="registro"></pre></div><button id="copia">Copia i risultati</button></section>
+</div></main><script type="module">/*APP*/</script></body></html>
