@@ -1,8 +1,8 @@
 {
  "id": "./",
- "name": "ITV",
- "short_name": "ITV",
- "description": "Io Ti Vedo: messaggi cifrati fra telefoni, attraverso Tor.",
+ "name": "Io Ti Vedo",
+ "short_name": "Io Ti Vedo",
+ "description": "Messaggi cifrati fra telefoni, attraverso Tor.",
  "lang": "it",
  "start_url": "./",
  "scope": "./",
